@@ -11,9 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Limpiar plantillas extra
+        run: rm -rf minimal DominoKiddoo
       - name: Setup Geode SDK
         uses: geode-sdk/build-geode-mod@main
         with:
+          sdk: v5.11.2
           target: android64
           path: default
-          
